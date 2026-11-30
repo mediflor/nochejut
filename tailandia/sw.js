@@ -1,5 +1,5 @@
 // Tailandia 2026 — offline cache. Shell: cache-first. payload.json: network-first, falls back to cache.
-const CACHE = 'th26-v1';
+const CACHE = 'th26-v2';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'payload.json'];
 
 self.addEventListener('install', e => {

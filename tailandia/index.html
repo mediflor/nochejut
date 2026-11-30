@@ -57,7 +57,7 @@ label{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:
     }).then(function(key){return crypto.subtle.decrypt({name:'AES-GCM',iv:b64(p.iv)},key,b64(p.ct))})
       .then(function(buf){return new TextDecoder().decode(buf)});
   }
-  var HEAD='<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Tailandia"><meta name="theme-color" content="#0a6b63"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">';
+  var HEAD='<style>html,body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}body{min-height:100vh}</style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Tailandia"><meta name="theme-color" content="#0a6b63"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">';
   function open(html){
     document.open();
     document.write('<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'+HEAD+'</head><body>'+html+'</body></html>');
