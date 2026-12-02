@@ -1,6 +1,7 @@
 // Tailandia 2026 — offline cache. Shell: cache-first. payload.json: network-first, falls back to cache.
-const CACHE = 'th26-v2';
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'payload.json'];
+const CACHE = 'th26-v3';
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'payload.json',
+  'audio/palacio.mp3','audio/watpho.mp3','audio/watarun.mp3','audio/rio.mp3','audio/asiatique.mp3','audio/iconsiam.mp3','audio/sealife.mp3','audio/siam.mp3','audio/chinatown.mp3'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
