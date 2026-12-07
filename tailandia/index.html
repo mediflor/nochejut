@@ -29,6 +29,7 @@ label{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:
 </style>
 </head>
 <body>
+<div class="box" id="load"><h1>Cargando…</h1><p id="loadmsg"></p><button id="retry" hidden onclick="location.reload()">Reintentar</button></div>
 <div class="box" id="lock" hidden>
   <img src="icon-192.png" alt="">
   <h1>Tailandia 2026</h1>
@@ -47,8 +48,10 @@ label{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:
   var KEY='th26-pw';
   function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
   function getPayload(){
-    return fetch('payload.json?ts='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})
-      .catch(function(){return caches.match('payload.json',{ignoreSearch:true}).then(function(r){if(!r)throw new Error('offline');return r.json()})});
+    var net=fetch('payload.json?ts='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()});
+    var slow=new Promise(function(_,rej){setTimeout(function(){rej(new Error('slow'))},6000)});
+    return Promise.race([net,slow])
+      .catch(function(){if(!window.caches)return net;return caches.match('payload.json',{ignoreSearch:true}).then(function(r){return r?r.json():net})});
   }
   function decrypt(p,pw){
     var enc=new TextEncoder();
@@ -70,12 +73,13 @@ label{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:
       open(html);
     });
   }
+  setTimeout(function(){var m=document.getElementById('loadmsg');if(m){m.textContent='La conexión está lenta…';document.getElementById('retry').hidden=false}},10000);
   getPayload().then(function(p){
     payload=p;
     var saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
-    var lock=document.getElementById('lock');
+    var lock=document.getElementById('lock');document.getElementById('load').hidden=true;
     document.getElementById('ver').textContent='Versión del '+(p.updated||'');
-    if(saved){ tryOpen(saved,true).catch(function(){lock.hidden=false}); }
+    if(saved){ tryOpen(saved,true).catch(function(){lock.hidden=false});setTimeout(function(){if(document.getElementById('lock'))lock.hidden=false},8000); }
     else lock.hidden=false;
     document.getElementById('f').addEventListener('submit',function(e){
       e.preventDefault();
